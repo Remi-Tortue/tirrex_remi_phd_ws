@@ -43,7 +43,8 @@ RUN pip install --no-cache-dir --ignore-installed \
     "scipy<2" \
     "matplotlib" \
     "numpy-quaternion" \
-    "opencv-python"
+    "opencv-python" \
+    "pymoo"
 
 
 # --------------------------------------------------------------------------
@@ -82,4 +83,3 @@ RUN mkdir -p build && cd build && \
 ENV ACADOS_SOURCE_DIR=/opt/o2r_pi2_controllers/third_party/acados
 # # added in docker/bash_extra_env.sh
 # ENV LD_LIBRARY_PATH=/opt/o2r_pi2_controllers/third_party/acados/lib:${LD_LIBRARY_PATH}
-

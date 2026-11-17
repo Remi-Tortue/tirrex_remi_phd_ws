@@ -33,6 +33,8 @@ services:
       - ./docker/bash_extra_env.sh:/bash_extra_env.sh:ro
       - $HOME/rqt_config:/$HOME/.config/ros.org
       - $HOME/rqt_perspectives:/$HOME/.rqt_perspectives # keep rqt setings between container runs
+    # environment:
+    #   - ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST # network was once again taken to its knees by ROS2 processes running with ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET ... 
     command: ["/bash_extra_env.sh"]
 
   dev: # start a container used by IDEs like VS-code

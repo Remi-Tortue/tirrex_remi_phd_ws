@@ -4,13 +4,25 @@
 
   <Domain Id="any">
     <Discovery>
+    <!-- ParticipantIndex=none: ce mode est incompatible avec la découverte unicast -->
       <ParticipantIndex>none</ParticipantIndex>
-      <!-- <ParticipantIndex>auto</ParticipantIndex>
-      <MaxAutoParticipantIndex>300</MaxAutoParticipantIndex> -->
+      <!-- Use 'auto' for safety with Discovery Server -->
+      <!-- <ParticipantIndex>auto</ParticipantIndex> -->
+      <!-- <MaxAutoParticipantIndex>300</MaxAutoParticipantIndex> -->
+      <!-- Server setup for docker connexion to mimic LOCALHOST without ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET issues -->
+      <!-- [ERROR] rmw_cyclonedds_cpp: rmw_create_node: failed to create domain, error Error -->      
+      <!-- <Server>
+        <Address>192.168.1.100</Address>
+        <Port>11811</Port>
+      </Server> -->
     </Discovery>
     <General>
+    <!-- remove Interfaces to let it handle the server connexion (setup before in this file) -->
       <Interfaces>
         <NetworkInterface name="lo" multicast="true"/>
+        <!-- Use the Docker network interface (usually eth0) -->
+        <!-- [ERROR] rmw_cyclonedds_cpp: rmw_create_node: failed to create domain, error Error -->
+        <!-- <NetworkInterface name="eth0" multicast="true"/> -->
       </Interfaces>
       <MaxMessageSize>65500B</MaxMessageSize>
       <FragmentSize>4000B</FragmentSize>
