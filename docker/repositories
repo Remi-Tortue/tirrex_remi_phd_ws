@@ -16,6 +16,16 @@ repositories:
     url: git@github.com:Remi-Tortue/gesture_command.git
     version: dev
 
+  src/o2r_pi2_controllers:
+    type: git
+    url: https://gitlab.laas.fr/rap/common/phd_remi/o2r_pi2_controllers.git
+    version: auto_weights
+
+  src/capsule_obstacles_detection:
+    type: git
+    url: git@github.com:Remi-Tortue/capsule_obstacles_detection.git
+    version: main
+
   src/phd_experiment_config:
     type: git
     url: git@github.com:Remi-Tortue/phd_experiment_config.git
@@ -49,7 +59,7 @@ repositories:
   src/gesture_msgs:
     type: git
     url: https://gitlab.laas.fr/rap/common/phd_remi/gesture_msgs.git
-    version: main
+    version: master
 
   skeleton_detection:
     type: git

@@ -50,7 +50,7 @@ RUN pip install --no-cache-dir --ignore-installed \
 # --------------------------------------------------------------------------
 # Install o2r_pi2_controllers
 # --------------------------------------------------------------------------
-COPY src/gesture_command/third_party/o2r_pi2_controllers /opt/o2r_pi2_controllers
+COPY src/o2r_pi2_controllers /opt/o2r_pi2_controllers
 
 WORKDIR /opt/o2r_pi2_controllers
 RUN pip install -e .
